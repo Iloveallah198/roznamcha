@@ -5,6 +5,13 @@ import 'screens/name_form_screen.dart';
 import 'screens/welcome_screen.dart';
 
 /// Step 2 of Roznamcha: the flow from the welcome screen to the home screen.
+///
+/// This widget remembers two things: whether the user tapped "Get started",
+/// and their name. Its `build` reads them and returns the right screen. A
+/// screen never switches to the next one itself: it calls the callback it was
+/// given, this widget changes its state with `setState`, and `build` runs
+/// again.
+
 class AppFlow extends StatefulWidget {
   const AppFlow({super.key});
 
@@ -13,11 +20,13 @@ class AppFlow extends StatefulWidget {
 }
 
 class _AppFlowState extends State<AppFlow> {
+  // The state: the values this widget remembers between builds.
   bool _started = false;
   String? _name;
 
   @override
   Widget build(BuildContext context) {
+    // Copy the field into a local variable.
     final name = _name;
 
     if (name != null) {
@@ -27,7 +36,6 @@ class _AppFlowState extends State<AppFlow> {
     if (_started) {
       return NameFormScreen(
         onSubmit: (value) {
-          // TODO 6: Update the name and rebuild the screen.
           setState(() {
             _name = value;
           });
@@ -37,7 +45,6 @@ class _AppFlowState extends State<AppFlow> {
 
     return WelcomeScreen(
       onGetStarted: () {
-        // TODO 2: Update the started state and rebuild the screen.
         setState(() {
           _started = true;
         });

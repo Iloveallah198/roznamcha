@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Step 2 of Roznamcha: the form that asks for the user's name.
+
 class NameFormScreen extends StatefulWidget {
   const NameFormScreen({super.key, required this.onSubmit});
 
@@ -14,19 +15,15 @@ class _NameFormScreenState extends State<NameFormScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
 
-  // TODO 3: A controller must be released when the screen goes away, or it
-  // leaks. Override `dispose`: call `_nameController.dispose()`, then
-  // `super.dispose()` last. Put the method here, above `_validateName`.
-
+  // TODO 3: Dispose the controller when the screen is removed.
   @override
   void dispose() {
     _nameController.dispose();
     super.dispose();
   }
 
-  /// Returns null when the name is fine, or the message to show under the field.
+  // TODO 4: Validate the entered name.
   String? _validateName(String? value) {
-    // TODO 4: Trim the value and validate the name.
     final name = value?.trim() ?? '';
 
     if (name.isEmpty) {
@@ -40,9 +37,8 @@ class _NameFormScreenState extends State<NameFormScreen> {
     return null;
   }
 
-  /// Runs when the user taps Continue, or the keyboard's done key.
+  // TODO 5: Submit the name if validation succeeds.
   void _submit() {
-    // TODO 5: Validate the form and submit the trimmed name.
     if (_formKey.currentState!.validate()) {
       widget.onSubmit(_nameController.text.trim());
     }
